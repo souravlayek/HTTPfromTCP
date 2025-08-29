@@ -131,12 +131,6 @@ What’s covered:
 
 ---
 
-## License
-
-MIT (or whatever you choose).
-
----
-
 ## Note on AI usage
 
 This README was drafted with ChatGPT — **only the README**.
