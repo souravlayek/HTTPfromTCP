@@ -172,8 +172,14 @@ func RequestFromReader(reader io.Reader) (*Request, error) {
 			return nil, err
 		}
 		if consumed > 0 {
-
 			copy(buffer, buffer[consumed:readToIndex])
+			if string(buffer[consumed:readToIndex]) == crlf {
+				request.Body = append(request.Body, buffer[:consumed]...)
+				if request.contentLength != 0 && len(request.Body) != request.contentLength {
+					return nil, fmt.Errorf("invalid content length: %d, body length: %d", request.contentLength, len(request.Body))
+				}
+				request.state = requestStateDone
+			}
 			readToIndex -= consumed
 		}
 	}

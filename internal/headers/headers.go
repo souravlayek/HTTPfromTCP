@@ -22,10 +22,7 @@ func isValidLabel(label string) bool {
 func (h Headers) Parse(data []byte) (n int, done bool, err error) {
 	str := string(data)
 	endIdx := strings.Index(str, "\r\n")
-	lastIndex := strings.LastIndex(str, "\r\n")
-	if lastIndex != endIdx {
-		return lastIndex, true, nil
-	}
+	// lastIndex := strings.LastIndex(str, "\r\n")
 	if endIdx == 0 {
 		return 2, true, nil
 	}
